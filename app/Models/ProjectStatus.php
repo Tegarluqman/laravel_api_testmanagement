@@ -1,0 +1,18 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class ProjectStatus extends Model
+{
+    protected $fillable = ['name'];
+
+    public function projects() {
+        return $this->hasMany(Project::class);
+    }
+
+    public function tasks() {
+        return $this->hasMany(Task::class, 'project_status_id');
+    }
+}
