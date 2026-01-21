@@ -25,7 +25,7 @@ class AuthenticatedSessionController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $request->validate([
-            'login' => ['required', 'string'],
+            'username/email' => ['required', 'string'],
             'password' => ['required'],
         ]);
 

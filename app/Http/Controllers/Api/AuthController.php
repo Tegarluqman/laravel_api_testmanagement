@@ -15,7 +15,7 @@ class AuthController extends Controller
     {
 
     // Tentukan field login
-    $login = $request->login;
+    $login = $request->input('username/email');
 
     $field = filter_var($login, FILTER_VALIDATE_EMAIL)
         ? 'email'
