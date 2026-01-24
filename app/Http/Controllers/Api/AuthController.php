@@ -15,7 +15,7 @@ class AuthController extends Controller
     {
 
     // Tentukan field login
-    $login = $request->input('username/email');
+    $login = $request->input('username');
 
     $field = filter_var($login, FILTER_VALIDATE_EMAIL)
         ? 'email'
@@ -37,7 +37,7 @@ class AuthController extends Controller
         'access_token' => $token,
         'token_type' => 'bearer',
         'expires_in' => auth('api')->factory()->getTTL() * 60,
-        'user' => auth('api')->user(),
+        'user' => ['username' => auth('api')->user()->username],
     ], 'Login successful');
 }
 
